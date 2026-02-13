@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine? ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      text-align: center;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #e60073;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #b3005e;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 55%;
+      top: 0;
+      background: white;
+      color: #ff4d88;
+      border: 2px solid #ff4d88;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffe6f0;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Screen 1 -->
+  <div class="screen" id="screen1">
+    <h1>Will you be my Valentine? ❤️💌</h1>
+    <p>You make my world brighter ✨ Will you be mine this Valentine’s Day? 💖</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn">No 😜</button>
+    </div>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen hidden" id="screen2">
+    <h1>Yayyy!! 💕🥰</h1>
+    <p>
+      You just made my heart do a happy dance 💃🕺  
+      I can’t wait to celebrate Valentine’s with you ❤️🌹  
+      Thank you for being you 💖✨
+    </p>
+
+    <div style="margin: 16px 0;">
+      <iframe
+        id="musicPlayer"
+        width="100%"
+        height="80"
+        src="https://www.youtube.com/embed/xLPGtQoRUbk?enablejsapi=1"
+        title="The One"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="gallery">
+      <div class="photo"><img src="photo1.jpeg" alt="Zip is open???" /></div>
+      <div class="photo"><img src="photo2.jpeg" alt="Parks walks and games hehe" /></div>
+      <div class="photo"><img src="photo3.jpeg" alt="Reunion" /></div>
+      <div class="photo"><img src="photo4.jpeg" alt="Days before dengue lol xD" /></div>
+      <div class="photo"><img src="photo5.jpeg" alt="Berlin hehe" /></div>
+      <div class="photo"><img src="photo6.jpeg" alt="Jim and Pam" /></div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const musicPlayer = document.getElementById("musicPlayer");
+
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+
+      if (distance < 100) {
+        const x = Math.random() * (window.innerWidth - rect.width - 20);
+        const y = Math.random() * (window.innerHeight - rect.height - 20);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      screen1.classList.add("hidden");
+      screen2.classList.remove("hidden");
+
+      musicPlayer.src =
+        "https://www.youtube.com/embed/xLPGtQoRUbk?enablejsapi=1&autoplay=1&loop=1&playlist=xLPGtQoRUbk";
+    });
+
+    const heartsContainer = document.getElementById("hearts");
+    const heartEmojis = ["❤️", "💖", "💘", "💕", "💗"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      heart.style.fontSize = 16 + Math.random() * 20 + "px";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
