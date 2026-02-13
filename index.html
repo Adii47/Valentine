@@ -8,7 +8,7 @@
 <style>
 * {
   box-sizing: border-box;
-  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
 }
 
 body {
@@ -21,49 +21,39 @@ body {
   overflow-x: hidden;
 }
 
-/* Soft floating background hearts */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(#ffb6d9 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.2;
-  z-index: -1;
-}
-
+/* Glass Card */
 .screen {
   text-align: center;
-  padding: 30px;
+  padding: 35px;
   max-width: 900px;
   width: 95%;
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(15px);
-  border-radius: 25px;
-  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
   animation: fadeIn 0.8s ease forwards;
+  position: relative;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: 2.6rem;
   color: #ff2f92;
-  margin-bottom: 10px;
 }
 
 p {
   color: #c2185b;
-  font-size: 1.1rem;
-  margin-bottom: 20px;
+  font-size: 1.15rem;
   line-height: 1.6;
 }
 
+/* Buttons */
 .buttons {
   position: relative;
   height: 120px;
 }
 
 button {
-  padding: 14px 30px;
+  padding: 15px 30px;
   border-radius: 50px;
   font-size: 1.1rem;
   border: none;
@@ -74,7 +64,7 @@ button {
 #yesBtn {
   background: linear-gradient(45deg, #ff4d88, #ff80ab);
   color: white;
-  box-shadow: 0 8px 20px rgba(255, 77, 136, 0.4);
+  box-shadow: 0 10px 25px rgba(255, 77, 136, 0.4);
 }
 
 #yesBtn:hover {
@@ -93,19 +83,18 @@ button {
   display: none;
 }
 
-/* Gallery 3x2 */
+/* Gallery */
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
 .photo {
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 1/1;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   position: relative;
   transition: transform 0.3s ease;
 }
@@ -120,16 +109,43 @@ button {
   object-fit: cover;
 }
 
-/* Elegant caption */
 .caption {
   position: absolute;
   bottom: 0;
   width: 100%;
   background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(5px);
   padding: 6px;
   font-size: 0.9rem;
   color: #d81b60;
+}
+
+/* Falling Petals */
+.petal {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Floating Stickers */
+.sticker {
+  position: fixed;
+  font-size: 24px;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
 }
 
 /* Confetti */
@@ -137,18 +153,12 @@ button {
   position: fixed;
   width: 8px;
   height: 8px;
-  background: pink;
   top: -10px;
   opacity: 0.8;
   animation: fall linear forwards;
 }
 
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-  }
-}
-
+/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -171,21 +181,21 @@ button {
 <body>
 
 <div class="screen" id="screen1">
-  <h1>Will you be my Valentine? ❤️</h1>
-  <p>You make my world brighter ✨ Will you be mine this Valentine’s Day? 💖</p>
+  <h1>Will you be my Valentine? 💖🥰💌</h1>
+  <p>You make my world brighter ✨🌸 Will you be mine this Valentine’s Day? 💕🌹</p>
 
   <div class="buttons">
-    <button id="yesBtn">Yes 💘</button>
-    <button id="noBtn">No 😜</button>
+    <button id="yesBtn">Yes 💘😍</button>
+    <button id="noBtn">No 😜🙈</button>
   </div>
 </div>
 
 <div class="screen hidden" id="screen2">
-  <h1>Yayyy!! 💕🥰</h1>
+  <h1>Yayyy!! 💕🥹🎀🌸</h1>
   <p>
-    You just made my heart do a happy dance 💃🕺  
-    I can’t wait to celebrate Valentine’s with you ❤️🌹  
-    Thank you for being you 💖✨
+    You just made my heart do a happy dance 💃🕺💞  
+    I can’t wait to celebrate Valentine’s with you ❤️🌹✨  
+    Thank you for being you 🥰💖🌸
   </p>
 
   <iframe
@@ -193,18 +203,17 @@ button {
     width="100%"
     height="80"
     src="https://www.youtube.com/embed/xLPGtQoRUbk?enablejsapi=1"
-    frameborder="0"
     allow="autoplay; encrypted-media"
     allowfullscreen>
   </iframe>
 
   <div class="gallery">
-    <div class="photo"><img src="photo1.jpeg"><div class="caption">Zip is open??? 😂</div></div>
-    <div class="photo"><img src="photo2.jpeg"><div class="caption">Park walks 🌳</div></div>
-    <div class="photo"><img src="photo3.jpeg"><div class="caption">Reunion ❤️</div></div>
-    <div class="photo"><img src="photo4.jpeg"><div class="caption">Dengue days 😭</div></div>
-    <div class="photo"><img src="photo5.jpeg"><div class="caption">Berlin 🇩🇪</div></div>
-    <div class="photo"><img src="photo6.jpeg"><div class="caption">Jim & Pam 🥹</div></div>
+    <div class="photo"><img src="photo1.jpeg"><div class="caption">Zip is open??? 😂💖</div></div>
+    <div class="photo"><img src="photo2.jpeg"><div class="caption">Park walks 🌳💕</div></div>
+    <div class="photo"><img src="photo3.jpeg"><div class="caption">Reunion ❤️🥹</div></div>
+    <div class="photo"><img src="photo4.jpeg"><div class="caption">Dengue days 😭💞</div></div>
+    <div class="photo"><img src="photo5.jpeg"><div class="caption">Berlin 🇩🇪✨</div></div>
+    <div class="photo"><img src="photo6.jpeg"><div class="caption">Jim & Pam 🥰💌</div></div>
   </div>
 </div>
 
@@ -215,6 +224,7 @@ const screen1 = document.getElementById("screen1");
 const screen2 = document.getElementById("screen2");
 const musicPlayer = document.getElementById("musicPlayer");
 
+/* Moving No button */
 document.addEventListener("mousemove", (e) => {
   const rect = noBtn.getBoundingClientRect();
   const distance = Math.hypot(
@@ -223,10 +233,8 @@ document.addEventListener("mousemove", (e) => {
   );
 
   if (distance < 100) {
-    const x = Math.random() * (window.innerWidth - rect.width - 20);
-    const y = Math.random() * (window.innerHeight - rect.height - 20);
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
   }
 });
 
@@ -240,22 +248,44 @@ yesBtn.addEventListener("click", () => {
   launchConfetti();
 });
 
-/* Confetti function */
+/* Confetti */
 function launchConfetti() {
   for (let i = 0; i < 120; i++) {
     const confetti = document.createElement("div");
     confetti.classList.add("confetti");
     confetti.style.left = Math.random() * 100 + "vw";
     confetti.style.background =
-      ["#ff4d88", "#ff80ab", "#ffd6e8", "#ffc0cb", "#ff99cc"][
-        Math.floor(Math.random() * 5)
+      ["#ff4d88","#ff80ab","#ffc0cb","#ffd6e8","#ff99cc"][
+        Math.floor(Math.random()*5)
       ];
-    confetti.style.animationDuration = 3 + Math.random() * 2 + "s";
+    confetti.style.animationDuration = 3 + Math.random()*2 + "s";
     document.body.appendChild(confetti);
-
-    setTimeout(() => confetti.remove(), 5000);
+    setTimeout(()=>confetti.remove(),5000);
   }
 }
+
+/* Falling petals */
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.classList.add("petal");
+  petal.innerHTML = ["🌸","💮","🌺","💗"][Math.floor(Math.random()*4)];
+  petal.style.left = Math.random()*100 + "vw";
+  petal.style.animationDuration = 5 + Math.random()*5 + "s";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),10000);
+}
+setInterval(createPetal, 800);
+
+/* Floating emoji stickers */
+const stickers = ["💖","🌸","💞","✨","🎀"];
+stickers.forEach((emoji,i)=>{
+  const sticker = document.createElement("div");
+  sticker.classList.add("sticker");
+  sticker.innerHTML = emoji;
+  sticker.style.left = (10 + i*18) + "%";
+  sticker.style.top = (5 + i*12) + "%";
+  document.body.appendChild(sticker);
+});
 </script>
 
 </body>
